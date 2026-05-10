@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Bancario CP - Teorema CAP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <main class="container">
+    <header class="glass-panel">
+      <h1>GlobalBank Distribuido</h1>
+      <p>Simulación del Teorema CAP - <strong>Consistencia y Tolerancia a Particiones (CP)</strong></p>
+      <div class="node-status" id="node-status">
+        <span class="pulse"></span> Conectado a: <strong id="current-node">Cargando...</strong>
+      </div>
+    </header>
+
+    <div class="dashboard grid">
+      <!-- Panel de Cuentas -->
+      <section class="glass-panel accounts-panel">
+        <h2>Cuentas</h2>
+        <div id="accounts-container" class="accounts-list">
+          <div class="loader"></div>
+        </div>
+      </section>
+
+      <!-- Panel de Transferencias -->
+      <section class="glass-panel transfer-panel">
+        <h2>Realizar Transferencia</h2>
+        <form id="transfer-form">
+          <div class="form-group">
+            <label for="from-account">Desde:</label>
+            <select id="from-account" required>
+              <option value="Cliente A">Cliente A</option>
+              <option value="Cliente B">Cliente B</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="to-account">Hacia:</label>
+            <select id="to-account" required>
+              <option value="Cliente B">Cliente B</option>
+              <option value="Cliente A">Cliente A</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="amount">Monto ($):</label>
+            <input type="number" id="amount" value="50" min="1" required>
+          </div>
+          <button type="submit" class="btn-primary" id="transfer-btn">Transferir</button>
+        </form>
+        <div id="transfer-message" class="message hidden"></div>
+      </section>
+
+      <!-- Panel de Simulación de Partición -->
+      <section class="glass-panel partition-panel">
+        <h2>Control de Red (Simulador CAP)</h2>
+        <p class="desc">Activa para romper la comunicación entre <strong>Nodo A</strong> y <strong>Nodo B</strong>.</p>
+        <div class="toggle-container">
+          <label class="switch">
+            <input type="checkbox" id="partition-toggle">
+            <span class="slider round"></span>
+          </label>
+          <span id="partition-status-text" class="status-text success">Red Estable (Conectados)</span>
+        </div>
+        <div class="info-box cp-info">
+          <strong>Comportamiento CP:</strong> Al ocurrir una partición, el sistema priorizará la <em>Consistencia</em>. Bloqueará las transferencias para evitar saldos divergentes (rechazando la <em>Disponibilidad</em>).
+        </div>
+      </section>
+
+      <!-- Historial -->
+      <section class="glass-panel history-panel">
+        <h2>Historial Reciente</h2>
+        <div id="history-container">
+          <div class="loader"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

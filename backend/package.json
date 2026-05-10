@@ -1,0 +1,16 @@
+{
+  "name": "cap-cp-backend",
+  "version": "1.0.0",
+  "description": "CAP Theorem CP Simulation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "pg": "^8.11.3",
+    "axios": "^1.6.2",
+    "cors": "^2.8.5",
+    "express-session": "^1.17.3"
+  }
+}
